@@ -95,6 +95,26 @@
         "category": "Secrets Sync"
       }
     ],
+    "viewsContainers": {
+      "activitybar": [
+        {
+          "id": "secretsSync-sidebar",
+          "title": "ServerSync",
+          "icon": "media/sidebar-icon.svg"
+        }
+      ]
+    },
+    "views": {
+      "secretsSync-sidebar": [
+        {
+          "type": "webview",
+          "id": "secretsSync.sidebar",
+          "name": "ServerSync",
+          "icon": "media/sidebar-icon.svg",
+          "contextualTitle": "ServerSync"
+        }
+      ]
+    },
     "configuration": {
       "title": "Secrets Sync",
       "properties": {

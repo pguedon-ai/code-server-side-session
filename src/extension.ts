@@ -4,13 +4,20 @@ import { savePassphrase, loadPassphrase, hasPassphrase } from './crypto';
 import { discoverSecrets } from './secretDiscovery';
 import { linkAllConversationExtensions, getConversationSyncStatus, unlinkExtensionGlobalStorage, getCodeServerGlobalStoragePath, getVscodeServerGlobalStoragePath } from './conversationSync';
 import { installAllAiExtensions, getInstallationStatus, getCodeServerExtensionsPath, getVscodeServerExtensionsPath } from './extensionInstaller';
+import { ServerSyncPanelProvider } from './webviewPanel';
 
-const EXTENSION_ID = 'webencio.code-server-secrets-sync';
+const EXTENSION_ID = 'pguedon-ai.code-server-side-session';
 const PASSPHRASE_SECRET_KEY = 'secretsSync.passphrase';
 
 export async function activate(context: vscode.ExtensionContext): Promise<void> {
   const output = vscode.window.createOutputChannel('Secrets Sync');
   output.appendLine('[Secrets Sync] Extension activated');
+
+  // --- Register sidebar webview ---
+  const panelProvider = new ServerSyncPanelProvider(context);
+  context.subscriptions.push(
+    vscode.window.registerWebviewViewProvider(ServerSyncPanelProvider.viewType, panelProvider)
+  );
 
   // --- Command: Set encryption passphrase ---
   context.subscriptions.push(
