@@ -138,6 +138,7 @@
     "watch": "node esbuild.config.mjs --watch",
     "test": "mocha --ui tdd --require ts-node/register test/crypto.test.ts test/syncManager.test.ts test/conversationSync.test.ts test/extensionInstaller.test.ts",
     "test:e2e": "node ./test/runE2E.js",
+    "test:multi": "mocha --ui tdd --require ts-node/register test/multiInstance.test.ts",
     "test:all": "npm run test && npm run test:e2e",
     "lint": "eslint src --ext ts",
     "package": "vsce package"
