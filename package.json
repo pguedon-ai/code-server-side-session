@@ -1,0 +1,156 @@
+{
+  "name": "code-server-side-session",
+  "displayName": "ServerSync for Code Server",
+  "description": "Sync AI coding sessions across devices with code-server: API keys, conversations, and extensions — all server-side. Never reconfigure again.",
+  "version": "0.1.0",
+  "publisher": "pguedon-ai",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/pguedon-ai/code-server-side-session"
+  },
+  "bugs": {
+    "url": "https://github.com/pguedon-ai/code-server-side-session/issues"
+  },
+  "homepage": "https://github.com/pguedon-ai/code-server-side-session",
+  "engines": {
+    "vscode": "^1.85.0"
+  },
+  "categories": [
+    "Other",
+    "Developer Tools",
+    "Education"
+  ],
+  "keywords": [
+    "code-server",
+    "secrets",
+    "sync",
+    "api-keys",
+    "cline",
+    "roo-code",
+    "zoo-code",
+    "copilot",
+    "multi-device"
+  ],
+  "icon": "media/icon.png",
+  "main": "./dist/extension.js",
+  "activationEvents": [
+    "onStartupFinished"
+  ],
+  "contributes": {
+    "commands": [
+      {
+        "command": "secretsSync.export",
+        "title": "Secrets Sync: Export secrets to server",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.import",
+        "title": "Secrets Sync: Import secrets from server",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.setEncryptionKey",
+        "title": "Secrets Sync: Set encryption passphrase",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.listSyncedKeys",
+        "title": "Secrets Sync: List synced secret keys",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.enableAutoSync",
+        "title": "Secrets Sync: Enable auto-sync on startup",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.disableAutoSync",
+        "title": "Secrets Sync: Disable auto-sync on startup",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.linkConversations",
+        "title": "Secrets Sync: Link conversation storage (share across devices)",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.conversationStatus",
+        "title": "Secrets Sync: Show conversation sync status",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.unlinkConversation",
+        "title": "Secrets Sync: Unlink a conversation extension",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.installAiExtensions",
+        "title": "Secrets Sync: Install AI extensions (Zoo Code, Roo Code, Cline)",
+        "category": "Secrets Sync"
+      },
+      {
+        "command": "secretsSync.extensionStatus",
+        "title": "Secrets Sync: Show AI extension installation status",
+        "category": "Secrets Sync"
+      }
+    ],
+    "configuration": {
+      "title": "Secrets Sync",
+      "properties": {
+        "secretsSync.autoSyncOnStartup": {
+          "type": "boolean",
+          "default": true,
+          "description": "Automatically import secrets from the server file on startup if local secrets are missing or outdated."
+        },
+        "secretsSync.syncFilePath": {
+          "type": "string",
+          "default": "",
+          "markdownDescription": "Custom path for the encrypted sync file. Leave empty to use the default location in the VS Code user global storage directory."
+        },
+        "secretsSync.knownExtensions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": [
+            "roo_cline_config_api_config",
+            "cline_api_config"
+          ],
+          "markdownDescription": "List of known SecretStorage keys used by AI coding extensions. These will be auto-discovered and synced. Add your own keys if needed."
+        },
+        "secretsSync.autoLinkConversations": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Automatically create symlinks for conversation storage directories on startup. This unifies `.vscode-server` and `code-server` globalStorage so conversations are shared across all devices accessing the same server."
+        },
+        "secretsSync.autoInstallExtensions": {
+          "type": "boolean",
+          "default": false,
+          "markdownDescription": "Automatically install AI coding extensions (Zoo Code, Roo Code, Cline) from code-server to .vscode-server on startup, so they are available regardless of the access method."
+        }
+      }
+    }
+  },
+  "scripts": {
+    "vscode:prepublish": "npm run build",
+    "build": "node esbuild.config.mjs",
+    "watch": "node esbuild.config.mjs --watch",
+    "test": "mocha --ui tdd --require ts-node/register test/**/*.test.ts",
+    "lint": "eslint src --ext ts",
+    "package": "vsce package"
+  },
+  "devDependencies": {
+    "@types/assert": "^1.5.11",
+    "@types/mocha": "^10.0.0",
+    "@types/node": "^20.0.0",
+    "@types/vscode": "^1.85.0",
+    "@vscode/test-electron": "^2.4.0",
+    "@vscode/vsce": "^2.30.0",
+    "esbuild": "^0.21.0",
+    "eslint": "^9.0.0",
+    "mocha": "^10.4.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.5.0"
+  }
+}
